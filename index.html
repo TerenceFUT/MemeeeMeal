@@ -47,7 +47,7 @@ button:active{transform:scale(.94)}
 .veil.fixed{position:fixed}.veil.strong{background:linear-gradient(180deg,rgba(40,14,90,.78),rgba(18,8,40,.94))}
 .veil::after{content:"";position:absolute;inset:0;opacity:.07;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
 #splash{background:#120a26}
-#splash{grid-template-columns:minmax(0,1fr)}#splash>div{width:100%;max-width:100%;min-width:0}#splash .by,#splash .tap{max-width:100%;overflow-wrap:break-word;padding:0 6px}
+#splash{grid-template-columns:minmax(0,1fr)}#splash>div{width:100%;max-width:100%;min-width:0}#splash .by,#splash .tap{max-width:calc(100vw - 40px);margin-left:auto;margin-right:auto;overflow-wrap:break-word;padding:0 6px}#splash .logo{max-width:calc(100vw - 32px)}
 #splash .logo{font-size:clamp(30px,10.5vw,96px);max-width:100%;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.45)}
 #splash .plate{display:none}
 #splash .by{font-size:clamp(15px,3.8vw,20px)}
@@ -1299,7 +1299,7 @@ function showSetup(){$('app').hidden=true;const s=$('setup');s.hidden=false;s.cl
 function startApp(){dkDirty=false;locks.clear();const s=$('setup');s.classList.add('leave');setTimeout(()=>{s.hidden=true;$('app').hidden=false;scrollTo(0,0);movePill();regen(true)},480);save()}
 
 // le logo tient toujours en entier dans l'écran, quelle que soit la police chargée
-function fitLogos(){for(const e of document.querySelectorAll('#splashLogo,#setupLogo,.brand .logo')){if(!e.offsetParent&&e.id!=='splashLogo')continue;e.style.fontSize='';const box=e.parentElement.clientWidth-8;let fs=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>box&&fs>16&&n++<40){fs*=.94;e.style.fontSize=fs+'px'}}}
+function fitLogos(){for(const e of document.querySelectorAll('#splashLogo,#setupLogo,.brand .logo')){if(!e.offsetParent&&e.id!=='splashLogo')continue;e.style.fontSize='';const vw=Math.min(innerWidth||9999,document.documentElement.clientWidth||9999,(screen&&screen.width)||9999);const box=Math.min(e.parentElement.clientWidth-8,vw-40);let fs=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>box&&fs>16&&n++<40){fs*=.94;e.style.fontSize=fs+'px'}}}
 try{fitLogos();document.fonts&&document.fonts.ready.then(fitLogos);addEventListener('resize',fitLogos);setTimeout(fitLogos,700)}catch(e){}
 const sp=$('splash');const hide=()=>{if(!sp.isConnected)return;sp.classList.add('out');setTimeout(()=>{sp.remove();setTimeout(tAsk,350)},750)};sp.addEventListener('click',hide);setTimeout(hide,4600);
 function chkAuto(){try{document.documentElement.classList.toggle('autoh',innerHeight>(screen.availHeight||screen.height)+80)}catch(e){}}chkAuto();addEventListener('resize',chkAuto);
