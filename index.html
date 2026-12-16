@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MemeeeMeal</title>
+<title>MemeeeMeal</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/favicon-32.png"><meta name="theme-color" content="#2a1263"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MemeeeMeal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="claude:search" content="MemeeeMeal est une application de repas à petit budget. On choisit son supermarché et son budget, l'appli propose les recettes de la semaine avec une illustration de chaque plat, on coche ce qu'on a à la maison pour les retravailler, puis on ajoute les ingrédients manquants à une liste de courses chiffrée. Interface violette, rose et bleue, très animée, façon appli mobile avec navigation par jour à balayer. Planificateur de menus, liste de courses, comparateur de prix de supermarchés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -707,6 +707,7 @@ h3{font-size:18px}
  <h2>Comment tu cuisines</h2>
  <div class="box" id="acctBox" style="margin-bottom:14px"><div class="bh"><span class="aic"><svg class="ic"><use href="#i-user"/></svg></span>Mon compte</div><div id="acct"><p class="note" style="margin:0">Recherche de ton compte…</p></div></div>
  <div class="box" style="margin-bottom:14px"><div class="bh"><span class="aic"><svg class="ic"><use href="#i-heart"/></svg></span>Plats plaisir</div><div class="mseg" id="tfSet"></div><p>Frites, fromage fondu, burger… combien de fois par semaine.</p></div>
+ <div class="box" style="margin-bottom:14px"><div class="bh"><span class="aic"><svg class="ic"><use href="#i-home"/></svg></span>Mettre MemeeeMeal sur ton écran d'accueil</div><p style="margin-top:0"><b>Sur iPhone</b> : ouvre le site dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ».<br><b>Sur Android</b> : dans Chrome, touche les trois points en haut à droite, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».<br>L'icône MemeeeMeal apparaît alors comme une vraie appli.</p></div>
  <div class="box" style="margin-bottom:14px"><div class="bh"><span class="aic"><svg class="ic"><use href="#i-spark"/></svg></span>Visite guidée</div><p style="margin-top:0">Une voix t'explique chaque fonctionnalité de l'appli.</p><button class="cookb" id="tReplay" style="max-width:360px">🎧 Revoir la visite guidée</button></div>
  <div class="box" style="margin-bottom:14px"><div class="bh"><span class="aic"><svg class="ic"><use href="#i-spark"/></svg></span>Mes cuisines du monde</div><div class="cug" id="cuSet"></div><p>Seules les recettes des cuisines cochées te seront proposées.</p></div>
  <div class="box" style="margin-bottom:14px"><div class="bh"><span class="aic"><svg class="ic"><use href="#i-clock"/></svg></span>Ton temps pour cuisiner, jour par jour</div><div class="dtg" id="dtSet"></div><p>Les recettes plus longues ne seront proposées que les jours où tu as le temps.</p></div>
