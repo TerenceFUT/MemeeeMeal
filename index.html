@@ -47,7 +47,8 @@ button:active{transform:scale(.94)}
 .veil.fixed{position:fixed}.veil.strong{background:linear-gradient(180deg,rgba(40,14,90,.78),rgba(18,8,40,.94))}
 .veil::after{content:"";position:absolute;inset:0;opacity:.07;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
 #splash{background:#120a26}
-#splash .logo{font-size:clamp(48px,13vw,96px);text-shadow:0 10px 40px rgba(0,0,0,.45)}
+#splash{grid-template-columns:minmax(0,1fr)}#splash>div{width:100%;max-width:100%;min-width:0}#splash .by,#splash .tap{max-width:100%;overflow-wrap:break-word;padding:0 6px}
+#splash .logo{font-size:clamp(30px,10.5vw,96px);max-width:100%;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.45)}
 #splash .plate{display:none}
 #splash .by{font-size:clamp(15px,3.8vw,20px)}
 .top{min-height:min(52vh,430px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:18px;border-radius:0 0 34px 34px;box-shadow:0 20px 60px rgba(30,10,70,.35)}
@@ -1296,6 +1297,10 @@ function setupUI(){$('step2').hidden=!S.store;$('step3').hidden=!S.store;$('step
  document.querySelectorAll('.vAd').forEach(e=>e.textContent=S.adults);document.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===S.meals));document.querySelectorAll('.vKi').forEach(e=>e.textContent=S.kids)}
 function showSetup(){$('app').hidden=true;const s=$('setup');s.hidden=false;s.classList.remove('leave');scrollTo(0,0);setupUI()}
 function startApp(){dkDirty=false;locks.clear();const s=$('setup');s.classList.add('leave');setTimeout(()=>{s.hidden=true;$('app').hidden=false;scrollTo(0,0);movePill();regen(true)},480);save()}
+
+// le logo tient toujours en entier dans l'écran, quelle que soit la police chargée
+function fitLogos(){for(const e of document.querySelectorAll('#splashLogo,#setupLogo,.brand .logo')){if(!e.offsetParent&&e.id!=='splashLogo')continue;e.style.fontSize='';const box=e.parentElement.clientWidth-8;let fs=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>box&&fs>16&&n++<40){fs*=.94;e.style.fontSize=fs+'px'}}}
+try{fitLogos();document.fonts&&document.fonts.ready.then(fitLogos);addEventListener('resize',fitLogos);setTimeout(fitLogos,700)}catch(e){}
 const sp=$('splash');const hide=()=>{if(!sp.isConnected)return;sp.classList.add('out');setTimeout(()=>{sp.remove();setTimeout(tAsk,350)},750)};sp.addEventListener('click',hide);setTimeout(hide,4600);
 function chkAuto(){try{document.documentElement.classList.toggle('autoh',innerHeight>(screen.availHeight||screen.height)+80)}catch(e){}}chkAuto();addEventListener('resize',chkAuto);
 function planOK(){return !!(S.store&&Array.isArray(S.plan)&&S.plan.length===14&&S.plan.some(Boolean)&&S.plan.every(x=>x===null||RB[x]))}
